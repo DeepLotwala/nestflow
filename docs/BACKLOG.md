@@ -12,7 +12,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 ## Milestone 2: Leads (week 2)
 - [x] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
 - [ ] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
-- [ ] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
+- [x] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
 
 ## Milestone 3: Pipeline (week 3)
 - [x] **M3-1 Board view.** Columns per stage. *AC: stage change persists.*

@@ -133,6 +133,7 @@ test.describe("Pipeline board and list view (M3-1 & M3-2)", () => {
       // Move lead from New to Contacted using keyboard only on the stage select
       const stageSelect = page.getByLabel("Stage for Keyboard Move Lead");
       await stageSelect.focus();
+      await page.keyboard.press("Space");
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Enter");
 
