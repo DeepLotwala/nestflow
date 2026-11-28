@@ -67,7 +67,6 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
         item.id === leadId ? { ...item, stageId: nextStageId } : item
       )
     );
-    setAnnouncement(`Moved ${lead.fullName} to ${targetStage.name}.`);
 
     startTransition(async () => {
       const result = await moveLeadStageAction({
@@ -84,7 +83,10 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
         );
         setErrorMessage(result.error);
         setAnnouncement(`Could not move ${lead.fullName}: ${result.error}`);
+        return;
       }
+
+      setAnnouncement(`Moved ${lead.fullName} to ${targetStage.name}.`);
     });
   }
 
@@ -100,7 +102,7 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
             type="button"
             aria-pressed={view === "board"}
             onClick={() => setView("board")}
-            className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-4 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               view === "board"
                 ? "bg-[var(--accent)] text-[var(--accent-fg)]"
                 : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -112,7 +114,7 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
             type="button"
             aria-pressed={view === "list"}
             onClick={() => setView("list")}
-            className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-4 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               view === "list"
                 ? "bg-[var(--accent)] text-[var(--accent-fg)]"
                 : "text-[var(--muted)] hover:text-[var(--ink)]"
