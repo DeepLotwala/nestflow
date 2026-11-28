@@ -3,8 +3,8 @@
 Each item = one small PR. Check acceptance criteria before moving on.
 
 ## Milestone 1: Foundation (week 1)
-- [ ] **M1-1 Project setup.** Next.js + TS strict + Tailwind + ESLint + Prettier. *AC: `npm run build` and `lint` pass.*
-- [ ] **M1-2 CI.** GitHub Action runs lint, type-check, build. *AC: green badge in README.*
+- [x] **M1-1 Project setup.** Next.js + TS strict + Tailwind + ESLint + Prettier. *AC: `npm run build` and `lint` pass.*
+- [x] **M1-2 CI.** GitHub Action runs lint, type-check, build. *AC: green badge in README.*
 - [ ] **M1-3 Schema.** Apply `0001_init.sql` to a Supabase project. *AC: tables and RLS policies exist.*
 - [ ] **M1-4 Auth.** Email login, sign out, profile created on signup. *AC: user lands on dashboard shell.*
 - [ ] **M1-5 RLS tests.** Agent cannot read another agent's lead; admin can. *AC: automated test proves it.*
