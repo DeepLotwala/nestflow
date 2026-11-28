@@ -30,6 +30,31 @@ test.describe("Public lead capture (M2-3)", () => {
     expect(response.status()).toBe(400);
   });
 
+  test("rejects invalid phone format and out-of-range budget with 400", async ({
+    request,
+  }) => {
+    const badPhoneRes = await request.post("/api/capture/any-slug", {
+      data: {
+        type: "buyer",
+        fullName: "Phone Test",
+        phone: "asdf",
+        consentContact: true,
+      },
+    });
+    expect(badPhoneRes.status()).toBe(400);
+
+    const badBudgetRes = await request.post("/api/capture/any-slug", {
+      data: {
+        type: "buyer",
+        fullName: "Budget Test",
+        email: "budget@example.test",
+        budgetMax: 1e15,
+        consentContact: true,
+      },
+    });
+    expect(badBudgetRes.status()).toBe(400);
+  });
+
   test("renders accessible capture page, submits lead, and rate-limits by IP", async ({
     page,
     request,

@@ -86,32 +86,29 @@ export async function POST(
 
   const payload = parsed.data;
 
-  const { data: inserted, error: insertError } = await admin
-    .from("leads")
-    .insert({
-      team_id: team.id,
-      stage_id: firstStage?.id ?? null,
-      type: payload.type,
-      full_name: payload.fullName,
-      email: payload.email ?? null,
-      phone: payload.phone ?? null,
-      source: "website",
-      budget_min: payload.budgetMin ?? null,
-      budget_max: payload.budgetMax ?? null,
-      timeline: payload.timeline ?? null,
-      area_of_interest: payload.areaOfInterest ?? null,
-      consent_contact: true,
-      consent_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single<{ id: string }>();
+  const { error: insertError } = await admin.from("leads").insert({
+    team_id: team.id,
+    stage_id: firstStage?.id ?? null,
+    type: payload.type,
+    full_name: payload.fullName,
+    email: payload.email ?? null,
+    phone: payload.phone ?? null,
+    source: "website",
+    budget_min: payload.budgetMin ?? null,
+    budget_max: payload.budgetMax ?? null,
+    timeline: payload.timeline ?? null,
+    area_of_interest: payload.areaOfInterest ?? null,
+    consent_contact: true,
+    consent_at: new Date().toISOString(),
+  });
 
-  if (insertError || !inserted) {
+  if (insertError) {
+    console.error("Lead capture insert failed:", insertError);
     return NextResponse.json(
       { error: "Could not save your inquiry. Please try again." },
       { status: 500 }
     );
   }
 
-  return NextResponse.json({ ok: true, id: inserted.id }, { status: 201 });
+  return NextResponse.json({ ok: true }, { status: 201 });
 }

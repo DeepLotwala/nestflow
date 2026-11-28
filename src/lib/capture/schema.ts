@@ -15,10 +15,10 @@ const optionalBudget = z
       return undefined;
     }
     const num = typeof val === "number" ? val : Number(val);
-    if (!Number.isFinite(num) || num < 0) {
+    if (!Number.isFinite(num) || num < 0 || num > 100_000_000) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Enter a valid non-negative amount.",
+        message: "Enter a valid amount between $0 and $100,000,000.",
       });
       return z.NEVER;
     }
@@ -43,7 +43,10 @@ export const publicCaptureSchema = z
       .refine((v) => !v || z.string().email().safeParse(v).success, {
         message: "Enter a valid email address.",
       }),
-    phone: optionalText(30),
+    phone: optionalText(30).refine(
+      (v) => !v || /^[+()\-.\s\d]{7,30}$/.test(v),
+      "Enter a valid phone number."
+    ),
     budgetMin: optionalBudget,
     budgetMax: optionalBudget,
     timeline: optionalText(120),
