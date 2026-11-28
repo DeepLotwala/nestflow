@@ -23,7 +23,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [ ] **M4-2 Tasks.** Due today / overdue. *AC: agent sees only their tasks.*
 
 ## Milestone 5: Listings and speed-to-lead (week 5)
-- [ ] **M5-1 Listings CRUD (mock).**
+- [x] **M5-1 Listings CRUD (mock).**
 - [ ] **M5-2 Link listings to leads.**
 - [ ] **M5-3 Round-robin assignment + first-contact task.** *AC: 3 new leads go to 3 different agents.*
 
