@@ -1,5 +1,7 @@
 # NestFlow
 
+[![CI](https://github.com/DeepLotwala/nestflow/actions/workflows/ci.yml/badge.svg)](https://github.com/DeepLotwala/nestflow/actions/workflows/ci.yml)
+
 A lead-to-close CRM for small real estate teams. Portfolio project built to learn the domain and to demonstrate accessible, secure, modern full-stack work.
 
 > **All data is synthetic.** No real leads, no scraped listings, no MLS data. Listings are mock records.
