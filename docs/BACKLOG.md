@@ -10,13 +10,13 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [ ] **M1-5 RLS tests.** Agent cannot read another agent's lead; admin can. *AC: automated test proves it.*
 
 ## Milestone 2: Leads (week 2)
-- [ ] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
+- [x] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
 - [ ] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
-- [ ] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
+- [x] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
 
 ## Milestone 3: Pipeline (week 3)
-- [ ] **M3-1 Board view.** Columns per stage. *AC: stage change persists.*
-- [ ] **M3-2 Accessible alternative.** Stage select on each card and a list view. *AC: full flow with keyboard only.*
+- [x] **M3-1 Board view.** Columns per stage. *AC: stage change persists.*
+- [x] **M3-2 Accessible alternative.** Stage select on each card and a list view. *AC: full flow with keyboard only.*
 
 ## Milestone 4: Follow-up (week 4)
 - [ ] **M4-1 Activity timeline.** *AC: status changes auto-logged.*
