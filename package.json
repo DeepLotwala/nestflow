@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:rls": "vitest run tests/rls.test.ts"
+    "test:rls": "vitest run tests/rls.test.ts",
+    "test:e2e": "playwright test"
   },
   "browserslist": [
     "defaults"
@@ -25,7 +26,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3.2.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

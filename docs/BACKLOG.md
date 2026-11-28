@@ -10,7 +10,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [ ] **M1-5 RLS tests.** Agent cannot read another agent's lead; admin can. *AC: automated test proves it.*
 
 ## Milestone 2: Leads (week 2)
-- [ ] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
+- [x] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
 - [ ] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
 - [ ] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
 
