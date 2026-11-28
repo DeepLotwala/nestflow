@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { signOutAction } from "@/lib/auth/actions";
 
-export type NavSection = "dashboard" | "leads";
+export type NavSection = "dashboard" | "leads" | "pipeline";
 
 type AppShellProps = {
   activeNav: NavSection;
@@ -15,13 +14,13 @@ type AppShellProps = {
 };
 
 const navItems: Array<{
-  id: NavSection | "pipeline" | "tasks" | "listings";
+  id: NavSection | "tasks" | "listings";
   label: string;
   href: string | null;
 }> = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard" },
   { id: "leads", label: "Leads", href: "/leads" },
-  { id: "pipeline", label: "Pipeline", href: null },
+  { id: "pipeline", label: "Pipeline", href: "/pipeline" },
   { id: "tasks", label: "Tasks", href: null },
   { id: "listings", label: "Listings", href: null },
 ];
@@ -104,7 +103,7 @@ export function AppShell({
                 </p>
                 <p className="text-xs text-[var(--muted)]">{email}</p>
               </div>
-              <form action={signOutAction}>
+              <form action="/auth/signout" method="post">
                 <button
                   type="submit"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[var(--control-border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
