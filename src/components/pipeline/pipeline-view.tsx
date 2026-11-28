@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { moveLeadStageAction } from "@/lib/pipeline/actions";
 
@@ -220,7 +221,12 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
                       >
                         <div>
                           <h3 className="text-sm font-semibold text-[var(--ink)]">
-                            {lead.fullName}
+                            <Link
+                              href={`/leads/${lead.id}`}
+                              className="underline-offset-4 hover:text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                            >
+                              {lead.fullName}
+                            </Link>
                           </h3>
                           <p className="mt-0.5 text-xs text-[var(--muted)]">
                             {lead.email ?? lead.phone ?? "No contact"}
@@ -334,9 +340,12 @@ export function PipelineView({ stages, initialLeads }: PipelineViewProps) {
                     className="transition-colors duration-150 hover:bg-[var(--bg)]"
                   >
                     <td className="px-6 py-4">
-                      <div className="font-medium text-[var(--ink)]">
+                      <Link
+                        href={`/leads/${lead.id}`}
+                        className="font-medium text-[var(--ink)] underline-offset-4 hover:text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                      >
                         {lead.fullName}
-                      </div>
+                      </Link>
                       <div className="mt-0.5 text-sm text-[var(--muted)]">
                         {lead.email ?? lead.phone ?? "No contact"}
                       </div>

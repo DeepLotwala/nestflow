@@ -112,9 +112,12 @@ export function LeadsTable({ leads, hasFilters }: LeadsTableProps) {
                 className="transition-colors duration-150 hover:bg-[var(--bg)]"
               >
                 <td className="px-6 py-4">
-                  <div className="font-medium text-[var(--ink)]">
+                  <Link
+                    href={`/leads/${lead.id}`}
+                    className="font-medium text-[var(--ink)] underline-offset-4 hover:text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
                     {lead.fullName}
-                  </div>
+                  </Link>
                   <div className="mt-0.5 text-sm text-[var(--muted)]">
                     {lead.email ?? lead.phone ?? "No contact"}
                   </div>

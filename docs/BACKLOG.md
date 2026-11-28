@@ -19,7 +19,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [x] **M3-2 Accessible alternative.** Stage select on each card and a list view. *AC: full flow with keyboard only.*
 
 ## Milestone 4: Follow-up (week 4)
-- [ ] **M4-1 Activity timeline.** *AC: status changes auto-logged.*
+- [x] **M4-1 Activity timeline.** *AC: status changes auto-logged.*
 - [ ] **M4-2 Tasks.** Due today / overdue. *AC: agent sees only their tasks.*
 
 ## Milestone 5: Listings and speed-to-lead (week 5)

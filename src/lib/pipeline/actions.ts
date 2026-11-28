@@ -108,6 +108,7 @@ export async function moveLeadStageAction(input: {
 
   revalidatePath("/pipeline");
   revalidatePath("/leads");
+  revalidatePath(`/leads/${leadId}`);
 
   return { ok: true };
 }
