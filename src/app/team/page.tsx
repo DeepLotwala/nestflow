@@ -42,11 +42,10 @@ export default async function TeamPage() {
     (rows ?? []).map(async (row) => {
       const { data: userRes } = await admin.auth.admin.getUserById(row.id);
       const authUser = userRes?.user as
-        | { email?: string; banned_until?: string | null }
-        | undefined;
+        { email?: string; banned_until?: string | null } | undefined;
       const isDeactivated = Boolean(
         authUser?.banned_until &&
-          new Date(authUser.banned_until).getTime() > now,
+        new Date(authUser.banned_until).getTime() > now
       );
 
       return {
@@ -57,7 +56,7 @@ export default async function TeamPage() {
         acceptsLeads: row.accepts_leads,
         isDeactivated,
       };
-    }),
+    })
   );
 
   return (

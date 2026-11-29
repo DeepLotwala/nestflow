@@ -207,9 +207,9 @@ describe("Dashboard SQL metrics and RLS isolation (M6-1)", () => {
     // Admin sees all 3 team leads (1 contacted)
     expect(Number(adminSummary?.[0]?.total_leads)).toBe(3);
     expect(Number(adminSummary?.[0]?.contacted_leads)).toBe(1);
-    expect(Number(adminSummary?.[0]?.avg_first_response_seconds)).toBeGreaterThan(
-      500
-    );
+    expect(
+      Number(adminSummary?.[0]?.avg_first_response_seconds)
+    ).toBeGreaterThan(500);
 
     // Agent 1 sees only their 1 website lead (not Agent 2's 2 referral leads)
     expect(Number(agent1Summary?.[0]?.total_leads)).toBe(1);

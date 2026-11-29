@@ -79,7 +79,7 @@ export function LeadsCsvPanel({ isAdmin }: LeadsCsvPanelProps) {
       setTotalRows(
         result.validRows.length +
           result.failedRows.length +
-          result.duplicateRows.length,
+          result.duplicateRows.length
       );
       setHasPreview(true);
     });
@@ -98,7 +98,7 @@ export function LeadsCsvPanel({ isAdmin }: LeadsCsvPanelProps) {
       }
 
       setStatusMessage(
-        `Imported ${result.importedCount} ${result.importedCount === 1 ? "lead" : "leads"}.`,
+        `Imported ${result.importedCount} ${result.importedCount === 1 ? "lead" : "leads"}.`
       );
       setValidRows([]);
       setFailedRows([]);
@@ -167,7 +167,10 @@ export function LeadsCsvPanel({ isAdmin }: LeadsCsvPanelProps) {
                 aria-describedby={error ? "csv-import-error" : "csv-file-hint"}
                 className="mt-1.5 block min-h-[44px] w-full rounded-[10px] border border-[var(--control-border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] file:mr-3 file:rounded-[8px] file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               />
-              <p id="csv-file-hint" className="mt-1 text-xs text-[var(--muted)]">
+              <p
+                id="csv-file-hint"
+                className="mt-1 text-xs text-[var(--muted)]"
+              >
                 Required columns: type, full_name, and email or phone. Any
                 team_id column is ignored.
               </p>

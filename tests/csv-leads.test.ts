@@ -22,9 +22,9 @@ describe("CSV formula-injection protection", () => {
   it("escapes formula payloads across buildCsv rows", () => {
     const csv = buildCsv(
       ["full_name", "email"],
-      [["=HYPERLINK(\"http://bad.example\")", "safe@example.com"]],
+      [['=HYPERLINK("http://bad.example")', "safe@example.com"]]
     );
-    expect(csv).toContain("\"'=HYPERLINK(\"\"http://bad.example\"\")\"");
+    expect(csv).toContain('"\'=HYPERLINK(""http://bad.example"")"');
   });
 });
 
@@ -40,7 +40,7 @@ describe("CSV validation, team_id ignoring, and duplicate detection", () => {
       parsed.headers,
       parsed.rows,
       new Set<string>(),
-      new Set<string>(),
+      new Set<string>()
     );
 
     expect(result.failedRows).toHaveLength(0);
@@ -68,7 +68,7 @@ describe("CSV validation, team_id ignoring, and duplicate detection", () => {
       parsed.headers,
       parsed.rows,
       new Set<string>(["taken@example.com"]),
-      new Set<string>(["5550102222"]),
+      new Set<string>(["5550102222"])
     );
 
     expect(result.validRows).toHaveLength(1);

@@ -103,12 +103,7 @@ export async function previewCsvImportAction(
     if (p) existingPhones.add(p);
   }
 
-  const result = validateCsvRows(
-    headers,
-    rows,
-    existingEmails,
-    existingPhones
-  );
+  const result = validateCsvRows(headers, rows, existingEmails, existingPhones);
 
   return {
     ok: true,

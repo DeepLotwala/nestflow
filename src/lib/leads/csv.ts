@@ -30,7 +30,10 @@ export function escapeCsvCell(value: unknown): string {
   return str;
 }
 
-export function buildCsv(headers: readonly string[], rows: unknown[][]): string {
+export function buildCsv(
+  headers: readonly string[],
+  rows: unknown[][]
+): string {
   const headerLine = headers.map(escapeCsvCell).join(",");
   const dataLines = rows.map((row) => row.map(escapeCsvCell).join(","));
   return [headerLine, ...dataLines].join("\r\n");

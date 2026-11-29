@@ -67,7 +67,7 @@ describe("team member server actions", () => {
         fullName: "New Agent",
         email: "new.agent@example.com",
         role: "agent",
-      }),
+      })
     );
 
     expect(result.ok).toBe(false);
@@ -101,7 +101,7 @@ describe("team member server actions", () => {
         email: "Jordan.Taylor@Example.com",
         role: "agent",
         team_id: "99999999-9999-4999-8999-999999999999",
-      }),
+      })
     );
 
     expect(result.ok).toBe(true);
@@ -143,7 +143,7 @@ describe("team member server actions", () => {
         fullName: "Jordan Taylor",
         email: "jordan@example.com",
         role: "superadmin",
-      }),
+      })
     );
 
     expect(result.ok).toBe(false);

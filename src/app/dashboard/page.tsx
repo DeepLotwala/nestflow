@@ -67,9 +67,7 @@ export default async function DashboardPage({
   const sourceRows = (
     Array.isArray(sourceData) ? sourceData : []
   ) as SourceRow[];
-  const stageRows = (
-    Array.isArray(stageData) ? stageData : []
-  ) as StageRow[];
+  const stageRows = (Array.isArray(stageData) ? stageData : []) as StageRow[];
 
   const summary = summaryRows[0];
   const bySource: SourceMetric[] = sourceRows.map((r) => ({

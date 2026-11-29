@@ -11,6 +11,10 @@ import {
   LeadTasksPanel,
   type LeadTaskItem,
 } from "@/components/leads/lead-tasks-panel";
+import {
+  SendEmailPanel,
+  type LeadEmailTemplateOption,
+} from "@/components/leads/send-email-panel";
 import { requireUserProfile } from "@/lib/supabase/profile";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +37,7 @@ type LeadDetailRow = {
   budget_max: number | null;
   timeline: string | null;
   area_of_interest: string | null;
+  consent_contact: boolean;
   first_contacted_at: string | null;
   created_at: string;
   pipeline_stages: { name: string } | { name: string }[] | null;
@@ -131,11 +136,16 @@ export default async function LeadDetailPage({
     notFound();
   }
 
-  const [{ data: lead }, { data: allListings }] = await Promise.all([
+  const [
+    { data: lead },
+    { data: allListings },
+    { data: emailTemplates },
+    { data: optOutRow },
+  ] = await Promise.all([
     supabase
       .from("leads")
       .select(
-        "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name), activities(id, type, body, created_at, profiles(full_name)), tasks(id, title, due_at, completed_at, profiles(full_name)), lead_listings(listing_id)"
+        "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, consent_contact, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name), activities(id, type, body, created_at, profiles(full_name)), tasks(id, title, due_at, completed_at, profiles(full_name)), lead_listings(listing_id)"
       )
       .eq("id", id)
       .maybeSingle<LeadDetailRow>(),
@@ -144,6 +154,16 @@ export default async function LeadDetailPage({
       .select("id, address, city, price, status")
       .order("created_at", { ascending: false })
       .returns<LinkedListingItem[]>(),
+    supabase
+      .from("email_templates")
+      .select("id, name, subject, body")
+      .order("created_at", { ascending: false })
+      .returns<LeadEmailTemplateOption[]>(),
+    supabase
+      .from("leads")
+      .select("email_opt_out")
+      .eq("id", id)
+      .maybeSingle<{ email_opt_out: boolean }>(),
   ]);
 
   if (!lead) {
@@ -289,6 +309,17 @@ export default async function LeadDetailPage({
       />
 
       <LeadTasksPanel leadId={lead.id} tasks={tasks} />
+
+      <SendEmailPanel
+        leadId={lead.id}
+        leadName={lead.full_name}
+        leadEmail={lead.email}
+        areaOfInterest={lead.area_of_interest}
+        consentContact={lead.consent_contact}
+        emailOptOut={optOutRow?.email_opt_out ?? false}
+        agentName={profile.fullName}
+        templates={emailTemplates ?? []}
+      />
 
       <div className="grid gap-6 lg:grid-cols-5 lg:items-start">
         <div className="lg:col-span-2">

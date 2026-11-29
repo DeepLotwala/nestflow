@@ -28,12 +28,10 @@ export type AddTeamMemberResult =
       fieldErrors?: Partial<Record<"fullName" | "email" | "role", string>>;
     };
 
-export type TeamActionResult =
-  | { ok: true }
-  | { ok: false; error: string };
+export type TeamActionResult = { ok: true } | { ok: false; error: string };
 
 export async function addTeamMemberAction(
-  formData: FormData,
+  formData: FormData
 ): Promise<AddTeamMemberResult> {
   const { profile } = await requireUserProfile("/team");
 
@@ -213,7 +211,7 @@ export async function deactivateMemberAction(input: {
 
   const { error: banError } = await admin.auth.admin.updateUserById(
     parsed.data.memberId,
-    { ban_duration: "876000h" },
+    { ban_duration: "876000h" }
   );
 
   if (banError) {

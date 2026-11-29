@@ -44,7 +44,7 @@ export function TeamMembersClient({
   const [copied, setCopied] = useState(false);
 
   const activeAdminCount = members.filter(
-    (m) => m.role === "admin" && !m.isDeactivated,
+    (m) => m.role === "admin" && !m.isDeactivated
   ).length;
 
   function handleAddSubmit(event: React.FormEvent<HTMLFormElement>) {

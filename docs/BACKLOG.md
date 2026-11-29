@@ -33,9 +33,9 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [x] **M6-2 CSV import/export.** *AC: bad rows reported, not silently dropped.*
 
 ## Milestone 7: Quality (week 7)
-- [ ] **M7-1 Email templates (should have).**
-- [ ] **M7-2 Audit log.**
-- [ ] **M7-3 Playwright + axe in CI.** *AC: no serious or critical violations.*
+- [x] **M7-1 Email templates (should have).**
+- [x] **M7-2 Audit log.**
+- [x] **M7-3 Playwright + axe in CI.** *AC: no serious or critical violations.*
 
 ## Milestone 8: Ship (week 8)
 - [ ] **M8-1 Seed script** with synthetic data and demo logins.

@@ -6,7 +6,9 @@ export type NavSection =
   | "pipeline"
   | "tasks"
   | "listings"
+  | "templates"
   | "team"
+  | "audit"
   | "settings";
 
 type AppShellProps = {
@@ -32,7 +34,9 @@ const navItems: Array<{
   { id: "pipeline", label: "Pipeline", href: "/pipeline" },
   { id: "tasks", label: "Tasks", href: "/tasks" },
   { id: "listings", label: "Listings", href: "/listings" },
+  { id: "templates", label: "Templates", href: "/templates" },
   { id: "team", label: "Team", href: "/team", adminOnly: true },
+  { id: "audit", label: "Audit log", href: "/audit-log", adminOnly: true },
   { id: "settings", label: "Settings", href: "/settings" },
 ];
 
@@ -47,9 +51,7 @@ export function AppShell({
   primaryAction,
   children,
 }: AppShellProps) {
-  const visibleNavItems = navItems.filter(
-    (item) => !item.adminOnly || isAdmin,
-  );
+  const visibleNavItems = navItems.filter((item) => !item.adminOnly || isAdmin);
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] md:flex-row">
       <aside
