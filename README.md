@@ -36,6 +36,26 @@ npx supabase db push         # applies supabase/migrations
 npm run dev
 ```
 
+### Seeding synthetic demo data
+
+`npm run seed` creates an idempotent demo team (`NestFlow Demo Realty`, slug `nestflow-demo`) with 1 admin, 3 agents, 7 pipeline stages, 40 synthetic leads (`@example.com` emails and `555-01xx` phones), 5 mock listings, linked listings, tasks, and activities. Rerunning resets only the demo team.
+
+For safety, the script refuses to run unless `ALLOW_SEED=true`, `NEXT_PUBLIC_SUPABASE_URL` is listed in `SEED_ALLOWED_SUPABASE_URLS`, and `SEED_DEMO_PASSWORD` is set:
+
+```bash
+ALLOW_SEED=true \
+SEED_ALLOWED_SUPABASE_URLS="$NEXT_PUBLIC_SUPABASE_URL" \
+SEED_DEMO_PASSWORD="your-demo-password" \
+npm run seed
+```
+
+Demo logins (all use the password from `SEED_DEMO_PASSWORD`):
+
+- Admin: `demo-admin@example.com`
+- Agent 1: `demo-agent-1@example.com`
+- Agent 2: `demo-agent-2@example.com`
+- Agent 3: `demo-agent-3@example.com`
+
 ## Accessibility
 
 Target: WCAG 2.2 AA. axe runs in CI. Reports are linked here once available.

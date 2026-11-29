@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:rls": "vitest run tests/rls.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "seed": "node scripts/seed.mjs"
   },
   "browserslist": [
     "defaults"

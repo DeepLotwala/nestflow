@@ -38,6 +38,6 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [x] **M7-3 Playwright + axe in CI.** *AC: no serious or critical violations.*
 
 ## Milestone 8: Ship (week 8)
-- [ ] **M8-1 Seed script** with synthetic data and demo logins.
+- [x] **M8-1 Seed script** with synthetic data and demo logins.
 - [ ] **M8-2 Deploy** to Vercel.
 - [ ] **M8-3 README polish,** screenshots, demo video, case-study post.
