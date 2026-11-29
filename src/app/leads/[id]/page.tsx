@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { ActivityForm } from "@/components/leads/activity-form";
+import {
+  LeadTasksPanel,
+  type LeadTaskItem,
+} from "@/components/leads/lead-tasks-panel";
 import { requireUserProfile } from "@/lib/supabase/profile";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +40,14 @@ type ActivityRow = {
   type: string;
   body: string | null;
   created_at: string;
+  profiles: { full_name: string } | { full_name: string }[] | null;
+};
+
+type RawTaskRow = {
+  id: string;
+  title: string;
+  due_at: string | null;
+  completed_at: string | null;
   profiles: { full_name: string } | { full_name: string }[] | null;
 };
 
@@ -108,21 +120,28 @@ export default async function LeadDetailPage({
     notFound();
   }
 
-  const [{ data: lead }, { data: activitiesData }] = await Promise.all([
-    supabase
-      .from("leads")
-      .select(
-        "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name)"
-      )
-      .eq("id", id)
-      .maybeSingle<LeadDetailRow>(),
-    supabase
-      .from("activities")
-      .select("id, type, body, created_at, profiles(full_name)")
-      .eq("lead_id", id)
-      .order("created_at", { ascending: false })
-      .returns<ActivityRow[]>(),
-  ]);
+  const [{ data: lead }, { data: activitiesData }, { data: tasksData }] =
+    await Promise.all([
+      supabase
+        .from("leads")
+        .select(
+          "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name)"
+        )
+        .eq("id", id)
+        .maybeSingle<LeadDetailRow>(),
+      supabase
+        .from("activities")
+        .select("id, type, body, created_at, profiles(full_name)")
+        .eq("lead_id", id)
+        .order("created_at", { ascending: false })
+        .returns<ActivityRow[]>(),
+      supabase
+        .from("tasks")
+        .select("id, title, due_at, completed_at, profiles(full_name)")
+        .eq("lead_id", id)
+        .order("due_at", { ascending: true, nullsFirst: false })
+        .returns<RawTaskRow[]>(),
+    ]);
 
   if (!lead) {
     notFound();
@@ -131,6 +150,13 @@ export default async function LeadDetailPage({
   const stageName = pickRelation(lead.pipeline_stages)?.name ?? null;
   const ownerName = pickRelation(lead.profiles)?.full_name ?? "Unassigned";
   const activities = activitiesData ?? [];
+  const tasks: LeadTaskItem[] = (tasksData ?? []).map((t) => ({
+    id: t.id,
+    title: t.title,
+    dueAt: t.due_at,
+    completedAt: t.completed_at,
+    assignedToName: pickRelation(t.profiles)?.full_name ?? null,
+  }));
 
   return (
     <AppShell
@@ -236,6 +262,8 @@ export default async function LeadDetailPage({
           </div>
         </dl>
       </section>
+
+      <LeadTasksPanel leadId={lead.id} tasks={tasks} />
 
       <div className="grid gap-6 lg:grid-cols-5 lg:items-start">
         <div className="lg:col-span-2">

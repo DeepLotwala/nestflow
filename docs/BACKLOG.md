@@ -20,7 +20,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 
 ## Milestone 4: Follow-up (week 4)
 - [x] **M4-1 Activity timeline.** *AC: status changes auto-logged.*
-- [ ] **M4-2 Tasks.** Due today / overdue. *AC: agent sees only their tasks.*
+- [x] **M4-2 Tasks.** Due today / overdue. *AC: agent sees only their tasks.*
 
 ## Milestone 5: Listings and speed-to-lead (week 5)
 - [x] **M5-1 Listings CRUD (mock).**

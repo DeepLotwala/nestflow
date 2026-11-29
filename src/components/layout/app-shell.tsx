@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-export type NavSection = "dashboard" | "leads" | "pipeline" | "listings";
+export type NavSection =
+  "dashboard" | "leads" | "pipeline" | "tasks" | "listings";
 
 type AppShellProps = {
   activeNav: NavSection;
@@ -14,14 +15,14 @@ type AppShellProps = {
 };
 
 const navItems: Array<{
-  id: NavSection | "tasks";
+  id: NavSection;
   label: string;
   href: string | null;
 }> = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard" },
   { id: "leads", label: "Leads", href: "/leads" },
   { id: "pipeline", label: "Pipeline", href: "/pipeline" },
-  { id: "tasks", label: "Tasks", href: null },
+  { id: "tasks", label: "Tasks", href: "/tasks" },
   { id: "listings", label: "Listings", href: "/listings" },
 ];
 

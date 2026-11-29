@@ -38,6 +38,7 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/leads") ||
     pathname.startsWith("/pipeline") ||
+    pathname.startsWith("/tasks") ||
     pathname.startsWith("/listings");
 
   if (!user && isProtected) {
