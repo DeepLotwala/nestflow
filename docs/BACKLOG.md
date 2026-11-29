@@ -28,8 +28,8 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [x] **M5-3 Round-robin assignment + first-contact task.** *AC: 3 new leads go to 3 different agents.*
 
 ## Milestone 6: Insight (week 6)
-- [ ] **M6-1 Dashboard.** Leads by source, stage conversion, response time.
-- [ ] **M6-2 CSV import/export.** *AC: bad rows reported, not silently dropped.*
+- [x] **M6-1 Dashboard.** Leads by source, stage conversion, response time.
+- [x] **M6-2 CSV import/export.** *AC: bad rows reported, not silently dropped.*
 
 ## Milestone 7: Quality (week 7)
 - [ ] **M7-1 Email templates (should have).**

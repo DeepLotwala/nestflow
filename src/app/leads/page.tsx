@@ -6,6 +6,7 @@ import {
   type StageOption,
 } from "@/components/leads/leads-filters";
 import { LeadsTable, type LeadListItem } from "@/components/leads/leads-table";
+import { LeadsCsvPanel } from "@/components/leads/leads-csv-panel";
 import { requireUserProfile } from "@/lib/supabase/profile";
 
 export const dynamic = "force-dynamic";
@@ -130,6 +131,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
         </Link>
       }
     >
+      <LeadsCsvPanel isAdmin={profile.role === "admin"} />
       <LeadsFilters
         initialQuery={rawQuery}
         initialStage={stageFilter}
