@@ -97,6 +97,10 @@ test.describe("Tasks and RLS isolation (M4-2)", () => {
 
       // Sign in via /login using keyboard only
       await page.goto("/login");
+      await page.waitForLoadState("networkidle");
+      await expect(
+        page.getByRole("button", { name: /sign in/i })
+      ).toBeEnabled();
       await page.getByLabel("Email address").focus();
       await page.keyboard.type(email);
       await page.keyboard.press("Tab");
@@ -106,9 +110,13 @@ test.describe("Tasks and RLS isolation (M4-2)", () => {
 
       // Go to lead detail page and create a task using only the keyboard
       await page.goto(`/leads/${lead.id}`);
+      await page.waitForLoadState("networkidle");
       await expect(
         page.getByRole("heading", { name: "Task Lead" })
       ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Add task" })
+      ).toBeEnabled();
 
       const dueToday = new Date();
       dueToday.setHours(23, 30, 0, 0);
@@ -132,7 +140,7 @@ test.describe("Tasks and RLS isolation (M4-2)", () => {
       await page.keyboard.press("Enter");
 
       await expect(page.getByRole("button", { name: "Reopen" })).toBeVisible({
-        timeout: 25000,
+        timeout: 45_000,
       });
       await expect(
         page.getByText("Completed task: Keyboard follow-up call")

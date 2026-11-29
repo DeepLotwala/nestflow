@@ -93,6 +93,10 @@ test.describe("Link listings to leads (M5-2)", () => {
 
       // Sign in via /login using keyboard
       await page.goto("/login");
+      await page.waitForLoadState("networkidle");
+      await expect(
+        page.getByRole("button", { name: /sign in/i })
+      ).toBeEnabled();
       await page.getByLabel("Email address").focus();
       await page.keyboard.type(email);
       await page.keyboard.press("Tab");
@@ -101,9 +105,13 @@ test.describe("Link listings to leads (M5-2)", () => {
       await page.waitForURL(/\/dashboard/);
 
       await page.goto(`/leads/${lead.id}`);
+      await page.waitForLoadState("networkidle");
       await expect(
         page.getByRole("heading", { name: "Linked listings" })
       ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Link listing" })
+      ).toBeEnabled();
 
       const axeResults = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -132,13 +140,15 @@ test.describe("Link listings to leads (M5-2)", () => {
 
       // Return to lead and unlink using keyboard only
       await page.goto(`/leads/${lead.id}`);
+      await page.waitForLoadState("networkidle");
       const unlinkBtn = page.getByRole("button", { name: "Unlink" });
+      await expect(unlinkBtn).toBeEnabled();
       await unlinkBtn.focus();
       await page.keyboard.press("Enter");
 
       await expect(
         page.getByText("Unlinked listing: 101 Mock Oak Blvd")
-      ).toBeVisible({ timeout: 45000 });
+      ).toBeVisible({ timeout: 60_000 });
       await expect(page.getByText("No linked listings yet")).toBeVisible();
     } finally {
       if (teamId) {

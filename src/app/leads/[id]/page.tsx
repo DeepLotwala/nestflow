@@ -15,6 +15,7 @@ import {
   SendEmailPanel,
   type LeadEmailTemplateOption,
 } from "@/components/leads/send-email-panel";
+import { isDemoMode } from "@/lib/demo";
 import { requireUserProfile } from "@/lib/supabase/profile";
 
 export const dynamic = "force-dynamic";
@@ -318,6 +319,7 @@ export default async function LeadDetailPage({
         consentContact={lead.consent_contact}
         emailOptOut={optOutRow?.email_opt_out ?? false}
         agentName={profile.fullName}
+        demoMode={isDemoMode()}
         templates={emailTemplates ?? []}
       />
 

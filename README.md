@@ -62,7 +62,8 @@ Target: WCAG 2.2 AA. axe runs in CI. Reports are linked here once available.
 
 ## Design decisions
 
-_Fill in as you build: why RLS, why a list alternative to the kanban, trade-offs, what you'd do next._
+- **In-memory rate limiting for the demo:** Public lead capture (`/api/capture/[slug]`) and email sending (`sendLeadEmailAction`) use an in-memory sliding-window rate limiter (`src/lib/rate-limit.ts`). It is kept in-memory for this single-instance portfolio demo to avoid extra infrastructure dependencies; for a multi-instance or serverless production deployment, swap `checkRateLimit` for a shared store such as Upstash Redis or a Postgres rate-limit table.
+- **Deployment:** See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel environment variables, Supabase Site/Redirect URLs, and security headers.
 
 ## Status
 

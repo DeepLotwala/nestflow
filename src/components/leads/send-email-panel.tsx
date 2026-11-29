@@ -27,6 +27,7 @@ interface SendEmailPanelProps {
   consentContact: boolean;
   emailOptOut: boolean;
   agentName: string;
+  demoMode?: boolean;
   templates: LeadEmailTemplateOption[];
 }
 
@@ -38,6 +39,7 @@ export function SendEmailPanel({
   consentContact,
   emailOptOut,
   agentName,
+  demoMode = false,
   templates,
 }: SendEmailPanelProps) {
   const router = useRouter();
@@ -138,6 +140,15 @@ export function SendEmailPanel({
         </button>
       </div>
 
+      {demoMode && (
+        <div
+          role="note"
+          className="mt-4 rounded-[10px] border border-[var(--hairline)] bg-[var(--warm-soft)] px-4 py-3 text-sm font-medium text-[var(--warm-ink)]"
+        >
+          Email sending is disabled in demo mode.
+        </div>
+      )}
+
       {!eligibility.ok && (
         <div
           role="note"
@@ -182,7 +193,9 @@ export function SendEmailPanel({
 
             <button
               type="button"
-              disabled={!eligibility.ok || !selectedTemplate || isSending}
+              disabled={
+                demoMode || !eligibility.ok || !selectedTemplate || isSending
+              }
               onClick={handleSend}
               className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >

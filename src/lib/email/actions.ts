@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isDemoMode } from "../demo";
 import { checkRateLimit } from "../rate-limit";
 import { requireUserProfile } from "../supabase/profile";
 import {
@@ -210,6 +211,13 @@ export async function sendLeadEmailAction(input: {
     return {
       ok: false,
       error: `Too many emails sent. Please wait ${rate.retryAfterSeconds}s and try again.`,
+    };
+  }
+
+  if (isDemoMode()) {
+    return {
+      ok: false,
+      error: "Email sending is disabled in demo mode.",
     };
   }
 

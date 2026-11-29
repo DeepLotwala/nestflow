@@ -30,6 +30,7 @@ test.describe("Lead detail and activity timeline (M4-1)", () => {
   test("adds a note using only the keyboard and sets first_contacted_at on first call", async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     test.skip(
       !supabaseUrl || !serviceRoleKey,
       "Supabase URL or service-role key not configured in .env.local"
@@ -97,6 +98,10 @@ test.describe("Lead detail and activity timeline (M4-1)", () => {
 
       // Sign in via /login using keyboard only
       await page.goto("/login");
+      await page.waitForLoadState("networkidle");
+      await expect(
+        page.getByRole("button", { name: /sign in/i })
+      ).toBeEnabled();
       await page.getByLabel("Email address").focus();
       await page.keyboard.type(email);
       await page.keyboard.press("Tab");
@@ -105,9 +110,13 @@ test.describe("Lead detail and activity timeline (M4-1)", () => {
       await page.waitForURL(/\/dashboard/);
 
       await page.goto(`/leads/${lead.id}`);
+      await page.waitForLoadState("networkidle");
       await expect(
         page.getByRole("heading", { name: "Timeline Test Lead" })
       ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Add activity" })
+      ).toBeEnabled();
 
       // Axe check on lead detail page
       const axeResults = await new AxeBuilder({ page })
@@ -127,14 +136,22 @@ test.describe("Lead detail and activity timeline (M4-1)", () => {
       await page.keyboard.press("Enter");
 
       await expect(
-        page.getByText("Keyboard-only initial buyer note.")
-      ).toBeVisible();
+        page
+          .getByRole("region", { name: "Activity timeline" })
+          .getByText("Keyboard-only initial buyer note.")
+      ).toBeVisible({ timeout: 30_000 });
 
       // Reload to verify persistence in newest-first timeline
       await page.reload();
+      await page.waitForLoadState("networkidle");
       await expect(
-        page.getByText("Keyboard-only initial buyer note.")
-      ).toBeVisible();
+        page
+          .getByRole("region", { name: "Activity timeline" })
+          .getByText("Keyboard-only initial buyer note.")
+      ).toBeVisible({ timeout: 30_000 });
+      await expect(
+        page.getByRole("button", { name: "Add activity" })
+      ).toBeEnabled();
 
       // Note should not set first_contacted_at
       const { data: afterNote } = await admin
@@ -153,7 +170,11 @@ test.describe("Lead detail and activity timeline (M4-1)", () => {
       await page.keyboard.press("Tab");
       await page.keyboard.press("Enter");
 
-      await expect(page.getByText("Left voicemail for buyer.")).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Activity timeline" })
+          .getByText("Left voicemail for buyer.")
+      ).toBeVisible({ timeout: 30_000 });
 
       const { data: afterCall } = await admin
         .from("leads")

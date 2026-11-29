@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isDemoMode } from "@/lib/demo";
 
 export type NavSection =
   | "dashboard"
@@ -52,6 +53,7 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const visibleNavItems = navItems.filter((item) => !item.adminOnly || isAdmin);
+  const demoMode = isDemoMode();
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] md:flex-row">
       <aside
@@ -103,6 +105,14 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        {demoMode && (
+          <div
+            role="status"
+            className="border-b border-[var(--hairline)] bg-[var(--warm-soft)] px-6 py-2 text-center text-xs font-medium text-[var(--warm-ink)] md:px-10"
+          >
+            Demo with sample data — email sending is disabled.
+          </div>
+        )}
         <header className="border-b border-[var(--hairline)] bg-[var(--surface)]">
           <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-3 md:px-10">
             <div className="flex items-center gap-3">
