@@ -1,6 +1,7 @@
 export default function LeadsLoading() {
   return (
     <div
+      role="status"
       aria-busy="true"
       aria-label="Loading leads"
       className="flex min-h-screen flex-col bg-[var(--bg)] md:flex-row"

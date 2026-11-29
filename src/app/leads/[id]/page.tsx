@@ -65,6 +65,33 @@ function formatDateTime(iso: string): string {
   }).format(new Date(iso));
 }
 
+function formatResponseTime(
+  createdAt: string,
+  firstContactedAt: string | null
+): string {
+  if (!firstContactedAt) return "Not contacted yet";
+  const diffMs = Math.max(
+    0,
+    new Date(firstContactedAt).getTime() - new Date(createdAt).getTime()
+  );
+  const totalMinutes = Math.floor(diffMs / 60_000);
+  if (totalMinutes < 1) {
+    const seconds = Math.round(diffMs / 1000);
+    return `${seconds}s`;
+  }
+  if (totalMinutes < 60) {
+    return `${totalMinutes}m`;
+  }
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours < 24) {
+    return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+  }
+  const days = Math.floor(hours / 24);
+  const remHours = hours % 24;
+  return remHours > 0 ? `${days}d ${remHours}h` : `${days}d`;
+}
+
 function formatActivityType(type: string): string {
   return type.replace(/_/g, " ");
 }
@@ -114,12 +141,20 @@ export default async function LeadDetailPage({
       title={lead.full_name}
       subtitle={`${lead.type} lead · Source: ${lead.source}`}
       primaryAction={
-        <Link
-          href="/leads"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[var(--control-border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        >
-          Back to leads
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href={`/leads/${lead.id}/edit`}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            Edit lead
+          </Link>
+          <Link
+            href="/leads"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[var(--control-border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            Back to leads
+          </Link>
+        </div>
       }
     >
       <section
@@ -187,13 +222,16 @@ export default async function LeadDetailPage({
           </div>
           <div>
             <dt className="text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--muted)]">
-              Owner &amp; first contact
+              Owner
+            </dt>
+            <dd className="mt-1 text-base text-[var(--ink)]">{ownerName}</dd>
+          </div>
+          <div>
+            <dt className="text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--muted)]">
+              First response time
             </dt>
             <dd className="mt-1 text-base text-[var(--ink)]">
-              {ownerName}
-              {lead.first_contacted_at
-                ? ` · Contacted ${formatDateTime(lead.first_contacted_at)}`
-                : " · Not contacted yet"}
+              {formatResponseTime(lead.created_at, lead.first_contacted_at)}
             </dd>
           </div>
         </dl>

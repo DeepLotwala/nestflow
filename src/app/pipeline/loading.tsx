@@ -1,6 +1,7 @@
 export default function PipelineLoading() {
   return (
     <div
+      role="status"
       aria-busy="true"
       aria-label="Loading pipeline"
       className="flex min-h-screen flex-col bg-[var(--bg)] md:flex-row"

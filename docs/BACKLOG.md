@@ -11,7 +11,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 
 ## Milestone 2: Leads (week 2)
 - [x] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
-- [ ] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
+- [x] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
 - [x] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
 
 ## Milestone 3: Pipeline (week 3)
@@ -25,7 +25,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 ## Milestone 5: Listings and speed-to-lead (week 5)
 - [x] **M5-1 Listings CRUD (mock).**
 - [ ] **M5-2 Link listings to leads.**
-- [ ] **M5-3 Round-robin assignment + first-contact task.** *AC: 3 new leads go to 3 different agents.*
+- [x] **M5-3 Round-robin assignment + first-contact task.** *AC: 3 new leads go to 3 different agents.*
 
 ## Milestone 6: Insight (week 6)
 - [ ] **M6-1 Dashboard.** Leads by source, stage conversion, response time.

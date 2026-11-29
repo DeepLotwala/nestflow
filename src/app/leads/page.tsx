@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   LeadsFilters,
@@ -121,14 +122,12 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
       title="Leads"
       subtitle="Search and filter leads across your pipeline."
       primaryAction={
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-[10px] bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-fg)] opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        <Link
+          href="/leads/new"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
-          New lead (coming soon)
-        </button>
+          New lead
+        </Link>
       }
     >
       <LeadsFilters

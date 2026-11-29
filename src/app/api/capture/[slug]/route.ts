@@ -86,28 +86,43 @@ export async function POST(
 
   const payload = parsed.data;
 
-  const { error: insertError } = await admin.from("leads").insert({
-    team_id: team.id,
-    stage_id: firstStage?.id ?? null,
-    type: payload.type,
-    full_name: payload.fullName,
-    email: payload.email ?? null,
-    phone: payload.phone ?? null,
-    source: "website",
-    budget_min: payload.budgetMin ?? null,
-    budget_max: payload.budgetMax ?? null,
-    timeline: payload.timeline ?? null,
-    area_of_interest: payload.areaOfInterest ?? null,
-    consent_contact: true,
-    consent_at: new Date().toISOString(),
-  });
+  const { data: inserted, error: insertError } = await admin
+    .from("leads")
+    .insert({
+      team_id: team.id,
+      stage_id: firstStage?.id ?? null,
+      type: payload.type,
+      full_name: payload.fullName,
+      email: payload.email ?? null,
+      phone: payload.phone ?? null,
+      source: "website",
+      budget_min: payload.budgetMin ?? null,
+      budget_max: payload.budgetMax ?? null,
+      timeline: payload.timeline ?? null,
+      area_of_interest: payload.areaOfInterest ?? null,
+      consent_contact: true,
+      consent_at: new Date().toISOString(),
+    })
+    .select("id")
+    .single<{ id: string }>();
 
-  if (insertError) {
+  if (insertError || !inserted) {
     console.error("Lead capture insert failed:", insertError);
     return NextResponse.json(
       { error: "Could not save your inquiry. Please try again." },
       { status: 500 }
     );
+  }
+
+  try {
+    const { error: rpcError } = await admin.rpc("assign_lead_round_robin", {
+      p_lead_id: inserted.id,
+    });
+    if (rpcError) {
+      console.error("Round-robin assignment failed:", rpcError);
+    }
+  } catch (err) {
+    console.error("Round-robin assignment threw:", err);
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });
