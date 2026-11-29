@@ -72,6 +72,7 @@ export function DashboardShell({
       fullName={fullName}
       email={email}
       teamName={teamName}
+      isAdmin={isAdmin}
       title="Dashboard"
       subtitle={
         isAdmin

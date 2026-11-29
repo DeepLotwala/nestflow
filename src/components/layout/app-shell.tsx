@@ -1,13 +1,20 @@
 import Link from "next/link";
 
 export type NavSection =
-  "dashboard" | "leads" | "pipeline" | "tasks" | "listings";
+  | "dashboard"
+  | "leads"
+  | "pipeline"
+  | "tasks"
+  | "listings"
+  | "team"
+  | "settings";
 
 type AppShellProps = {
   activeNav: NavSection;
   fullName: string;
   email: string;
   teamName: string | null;
+  isAdmin?: boolean;
   title: string;
   subtitle?: string;
   primaryAction?: React.ReactNode;
@@ -18,12 +25,15 @@ const navItems: Array<{
   id: NavSection;
   label: string;
   href: string | null;
+  adminOnly?: boolean;
 }> = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard" },
   { id: "leads", label: "Leads", href: "/leads" },
   { id: "pipeline", label: "Pipeline", href: "/pipeline" },
   { id: "tasks", label: "Tasks", href: "/tasks" },
   { id: "listings", label: "Listings", href: "/listings" },
+  { id: "team", label: "Team", href: "/team", adminOnly: true },
+  { id: "settings", label: "Settings", href: "/settings" },
 ];
 
 export function AppShell({
@@ -31,11 +41,15 @@ export function AppShell({
   fullName,
   email,
   teamName,
+  isAdmin = false,
   title,
   subtitle,
   primaryAction,
   children,
 }: AppShellProps) {
+  const visibleNavItems = navItems.filter(
+    (item) => !item.adminOnly || isAdmin,
+  );
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] md:flex-row">
       <aside
@@ -57,7 +71,7 @@ export function AppShell({
         </div>
 
         <nav className="flex gap-1 overflow-x-auto px-4 pb-4 md:flex-col md:px-3 md:pb-6">
-          {navItems.map((item) => {
+          {visibleNavItems.map((item) => {
             const isCurrent = item.id === activeNav;
             return item.href ? (
               <Link

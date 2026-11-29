@@ -79,6 +79,7 @@ export default async function TasksPage() {
       fullName={profile.fullName}
       email={profile.email}
       teamName={profile.teamName}
+      isAdmin={isAdmin}
       title="Tasks"
       subtitle={
         isAdmin

@@ -13,6 +13,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 - [x] **M2-1 Lead list.** Search, filter by status and source. *AC: keyboard-usable table.*
 - [x] **M2-2 Lead create/edit.** Validated form. *AC: server-side zod validation; labeled fields.*
 - [x] **M2-3 Public capture form.** Server route with rate limit. *AC: creates lead with source; passes axe.*
+- [x] **M2-4 Team members.** Admin-only team management, member invite, role & accepts_leads toggle, deactivation, password change. *AC: admin-only; team_id from profile; temp password shown once.*
 
 ## Milestone 3: Pipeline (week 3)
 - [x] **M3-1 Board view.** Columns per stage. *AC: stage change persists.*

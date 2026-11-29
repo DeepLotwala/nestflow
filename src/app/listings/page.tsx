@@ -67,6 +67,7 @@ export default async function ListingsPage() {
       fullName={profile.fullName}
       email={profile.email}
       teamName={profile.teamName}
+      isAdmin={profile.role === "admin"}
       title="Listings"
       subtitle="Manage synthetic mock properties for your team."
     >

@@ -73,6 +73,7 @@ export default async function PipelinePage() {
       fullName={profile.fullName}
       email={profile.email}
       teamName={profile.teamName}
+      isAdmin={profile.role === "admin"}
       title="Pipeline"
       subtitle="Move leads through each stage using the board or list view."
       primaryAction={

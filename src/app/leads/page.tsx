@@ -120,6 +120,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
       fullName={profile.fullName}
       email={profile.email}
       teamName={profile.teamName}
+      isAdmin={profile.role === "admin"}
       title="Leads"
       subtitle="Search and filter leads across your pipeline."
       primaryAction={
