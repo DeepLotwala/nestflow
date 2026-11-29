@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { ActivityForm } from "@/components/leads/activity-form";
 import {
+  LeadListingsPanel,
+  type LinkedListingItem,
+} from "@/components/leads/lead-listings-panel";
+import {
   LeadTasksPanel,
   type LeadTaskItem,
 } from "@/components/leads/lead-tasks-panel";
@@ -33,6 +37,9 @@ type LeadDetailRow = {
   created_at: string;
   pipeline_stages: { name: string } | { name: string }[] | null;
   profiles: { full_name: string } | { full_name: string }[] | null;
+  activities: ActivityRow[] | null;
+  tasks: RawTaskRow[] | null;
+  lead_listings: RawLinkedRow[] | null;
 };
 
 type ActivityRow = {
@@ -49,6 +56,10 @@ type RawTaskRow = {
   due_at: string | null;
   completed_at: string | null;
   profiles: { full_name: string } | { full_name: string }[] | null;
+};
+
+type RawLinkedRow = {
+  listing_id: string;
 };
 
 function pickRelation<T>(value: T | T[] | null): T | null {
@@ -120,28 +131,20 @@ export default async function LeadDetailPage({
     notFound();
   }
 
-  const [{ data: lead }, { data: activitiesData }, { data: tasksData }] =
-    await Promise.all([
-      supabase
-        .from("leads")
-        .select(
-          "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name)"
-        )
-        .eq("id", id)
-        .maybeSingle<LeadDetailRow>(),
-      supabase
-        .from("activities")
-        .select("id, type, body, created_at, profiles(full_name)")
-        .eq("lead_id", id)
-        .order("created_at", { ascending: false })
-        .returns<ActivityRow[]>(),
-      supabase
-        .from("tasks")
-        .select("id, title, due_at, completed_at, profiles(full_name)")
-        .eq("lead_id", id)
-        .order("due_at", { ascending: true, nullsFirst: false })
-        .returns<RawTaskRow[]>(),
-    ]);
+  const [{ data: lead }, { data: allListings }] = await Promise.all([
+    supabase
+      .from("leads")
+      .select(
+        "id, full_name, email, phone, type, source, budget_min, budget_max, timeline, area_of_interest, first_contacted_at, created_at, pipeline_stages(name), profiles(full_name), activities(id, type, body, created_at, profiles(full_name)), tasks(id, title, due_at, completed_at, profiles(full_name)), lead_listings(listing_id)"
+      )
+      .eq("id", id)
+      .maybeSingle<LeadDetailRow>(),
+    supabase
+      .from("listings")
+      .select("id, address, city, price, status")
+      .order("created_at", { ascending: false })
+      .returns<LinkedListingItem[]>(),
+  ]);
 
   if (!lead) {
     notFound();
@@ -149,14 +152,30 @@ export default async function LeadDetailPage({
 
   const stageName = pickRelation(lead.pipeline_stages)?.name ?? null;
   const ownerName = pickRelation(lead.profiles)?.full_name ?? "Unassigned";
-  const activities = activitiesData ?? [];
-  const tasks: LeadTaskItem[] = (tasksData ?? []).map((t) => ({
-    id: t.id,
-    title: t.title,
-    dueAt: t.due_at,
-    completedAt: t.completed_at,
-    assignedToName: pickRelation(t.profiles)?.full_name ?? null,
-  }));
+  const activities = [...(lead.activities ?? [])].sort(
+    (a, b) =>
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+  const tasks: LeadTaskItem[] = [...(lead.tasks ?? [])]
+    .sort((a, b) => {
+      if (!a.due_at && !b.due_at) return 0;
+      if (!a.due_at) return 1;
+      if (!b.due_at) return -1;
+      return new Date(a.due_at).getTime() - new Date(b.due_at).getTime();
+    })
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      dueAt: t.due_at,
+      completedAt: t.completed_at,
+      assignedToName: pickRelation(t.profiles)?.full_name ?? null,
+    }));
+  const linkedIds = new Set(
+    (lead.lead_listings ?? []).map((r) => r.listing_id)
+  );
+  const teamListings = allListings ?? [];
+  const linkedListings = teamListings.filter((l) => linkedIds.has(l.id));
+  const availableListings = teamListings.filter((l) => !linkedIds.has(l.id));
 
   return (
     <AppShell
@@ -262,6 +281,12 @@ export default async function LeadDetailPage({
           </div>
         </dl>
       </section>
+
+      <LeadListingsPanel
+        leadId={lead.id}
+        linkedListings={linkedListings}
+        availableListings={availableListings}
+      />
 
       <LeadTasksPanel leadId={lead.id} tasks={tasks} />
 

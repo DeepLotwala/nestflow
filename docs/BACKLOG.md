@@ -24,7 +24,7 @@ Each item = one small PR. Check acceptance criteria before moving on.
 
 ## Milestone 5: Listings and speed-to-lead (week 5)
 - [x] **M5-1 Listings CRUD (mock).**
-- [ ] **M5-2 Link listings to leads.**
+- [x] **M5-2 Link listings to leads.**
 - [x] **M5-3 Round-robin assignment + first-contact task.** *AC: 3 new leads go to 3 different agents.*
 
 ## Milestone 6: Insight (week 6)

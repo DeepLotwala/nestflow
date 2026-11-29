@@ -17,5 +17,10 @@ NestFlow: a real estate CRM demo. Read README.md, docs/REQUIREMENTS.md and docs/
 - Schema changes go in a new numbered file under supabase/migrations. Do not edit applied migrations.
 - If a requirement is unclear, ask instead of guessing.
 
+## Efficiency
+- Do not run the full build, a clean build, or the full test suite unless asked. Run the type check (`npx tsc --noEmit`) and only the tests for the feature you changed.
+- Do not delete `.next` or `node_modules`.
+- CI runs the full lint, build, and test suite on every pull request.
+
 ## Definition of done
 Builds, lints, and type-checks; tests pass; axe shows no serious or critical violations on touched pages; README or docs updated if behavior changed.

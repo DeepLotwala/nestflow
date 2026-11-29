@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
 import { FormField } from "@/components/ui/form-field";
@@ -18,6 +19,7 @@ export type ListingItem = {
   beds: number | null;
   baths: number | null;
   status: string;
+  linkedLeads?: Array<{ id: string; fullName: string }>;
 };
 
 const initialState: ListingFormState = {
@@ -279,6 +281,12 @@ export function ListingsManager({ listings }: ListingsManagerProps) {
                   </th>
                   <th
                     scope="col"
+                    className="px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--muted)]"
+                  >
+                    Linked leads
+                  </th>
+                  <th
+                    scope="col"
                     className="px-6 py-3.5 text-right text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--muted)]"
                   >
                     Actions
@@ -315,6 +323,23 @@ export function ListingsManager({ listings }: ListingsManagerProps) {
                       >
                         {statusLabel(item.status)}
                       </span>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-[var(--muted)]">
+                      {item.linkedLeads && item.linkedLeads.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.linkedLeads.map((lead) => (
+                            <Link
+                              key={lead.id}
+                              href={`/leads/${lead.id}`}
+                              className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                            >
+                              {lead.fullName}
+                            </Link>
+                          ))}
+                        </div>
+                      ) : (
+                        <span>None</span>
+                      )}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="inline-flex items-center gap-2">
